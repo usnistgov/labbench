@@ -181,14 +181,34 @@ run; `pixi run pytest tests -q -rxX` lists both.
       device"); a subject relative clause ("the devices that share a rack"); an object relative
       clause followed by its own qualifier ("the devices that `Rack.open` connects, in
       declaration order").
-    - **`join`: what a comma, a semicolon, and a colon may join.** Test: count the independent
-      clauses (a finite verb with its own subject outside any that/which/when/because clause).
-      Rewrite (R4, R5) a bare comma between two, a semicolon beside a conjunction, more than
-      three, clauses that could be reordered without changing the argument (a list), or a colon
-      in place of "because", "so", "which means", or "for example". A colon announces a
-      specification, list, or restatement. A semicolon does not append a critique to a
-      description. Several rules are a list, one "condition: what is set" per item, with no
-      numbered narrative and no appositive after the consequence.
+    - **`join`: one fact per sentence, or 2 facts with the relation between them named.** Test:
+      count the facts, each a statement that a reader could confirm or deny separately: an
+      independent clause (a finite verb with its own subject outside any that/which/when/because
+      clause), an appositive, a trailing participle, a trailing relative clause (", which ..."),
+      and a parenthetical with a finite verb. A unit, shape, range, rounding, or condition is a
+      qualifier and not a fact. For each fact after the first, name the relation to the fact
+      before it, and point to the words that state the relation: a word in the sentence, or an
+      earlier sentence of the same docstring, comment, or paragraph. The words are "so" (the
+      second fact follows from the first), "but" (the second fact limits the first), "while" (2
+      cases, where the difference is the claim), "then" (the second step runs after the first),
+      "otherwise" (the complementary case), and "because" (the reason; in a comment or a commit
+      message). "And" names no relation. "And" joins 2 facts only where the relation is stated
+      without it: one subject with 2 predicates that describe one quantity or one operation; one
+      rule or one quantity for 2 named cases; 2 things that an earlier sentence, or the left
+      side of a colon, names by count or by name; and the second member of a contrast or a
+      consequence after "but" or "so". Fix: write the relation as the verb of one clause, write
+      the word, open the paragraph with a sentence that names the object and the count and kind
+      of the things described, or split (R4) when the reader needs no relation between the
+      facts. Not "the lock is held during the copy, and a second reader waits" but "the lock is
+      held during the copy, so a second reader waits". One `Args:` entry, `Returns:` sentence,
+      `Raises:` entry, or list item is one specification, and this test does not apply to it.
+      Punctuation: rewrite (R4, R5) a bare comma between 2 independent clauses, a semicolon
+      beside a conjunction, more than 3 independent clauses, clauses that could be reordered
+      without changing the argument (a list), or a colon in place of "because", "so", "which
+      means", or "for example". A colon announces a specification, list, or restatement. A
+      semicolon does not append a critique to a description. Several rules are a list, one
+      "condition: what is set" per item, with no numbered narrative and no appositive after the
+      consequence.
     - **`verdict`: no grade, filler, or opener without its number.** Test: delete each
       adjective, opener, and filler in turn; if no number, baseline, or condition is lost it
       stays deleted, and if one is implied, write it (R6). For a verb of change or degree, ask

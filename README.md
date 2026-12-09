@@ -33,14 +33,15 @@ The project is under ongoing development
 * Parts of the documentation are in need of updates, and others have not yet been written
 
 ## Installation
-1. Prerequisites:
-    * python (3.9-3.12)
-    * an installer for python packages ([`pip`](https://pypi.org/project/pip/), `conda`, etc.)
-2. Command-line package install options
+`labbench` requires python >= 3.12.
+
+Install packages are available on pypi and conda-forge, install with e.g.
     ```sh
-    # option 1: preferred option in anaconda based distributions
     conda install conda-forge::labbench
     ```
+    
+    or
+    
     ```sh
     # option 2: preferred in other distributions
     pip install labbench

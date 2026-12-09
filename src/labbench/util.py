@@ -826,7 +826,7 @@ class Call:
         if not callable(func):
             raise ValueError('`func` argument is not callable')
         self.func = func
-        self.name = self.func.__name__  # ty: ignore[unresolved-attribute]  # xfail-audit item 10
+        self.name = self.func.__name__  # ty: ignore[missing-attribute]  # xfail-audit item 10
         self.args = args
         self.kws = kws
         self.queue = None

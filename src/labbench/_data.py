@@ -490,9 +490,9 @@ class MungeToTar(MungerBase):
         return buf.name
 
     def _relational_from_file(self, old_path, dest):
-        info = self.tar.gettarinfo(old_path)  # ty: ignore[unresolved-attribute]  # xfail-audit item 4
+        info = self.tar.gettarinfo(old_path)  # ty: ignore[missing-attribute]  # xfail-audit item 4
         info.name = dest
-        self.tar.addfile(old_path, info)  # ty: ignore[unresolved-attribute]  # xfail-audit item 4
+        self.tar.addfile(old_path, info)  # ty: ignore[missing-attribute]  # xfail-audit item 4
 
         @util.until_timeout(PermissionError, 5, delay=0.5)
         def remove():
@@ -634,7 +634,7 @@ class Aggregator(util.Ownable):
         # check namespace conflicts and pull in rack outputs
         key_conflicts = set(aggregated_output).intersection(self.incoming_rack_output)
         if len(key_conflicts) > 0:
-            self.critical(  # ty: ignore[unresolved-attribute]  # xfail-audit item 5
+            self.critical(  # ty: ignore[missing-attribute]  # xfail-audit item 5
                 f'key name conflict in aggregated data - Rack data is overwriting trait data for {key_conflicts}'
             )
         aggregated_output.update(self.incoming_rack_output)
@@ -1628,11 +1628,11 @@ def to_feather(data, path):
             and data.index[-1] == data.shape[0] - 1
         ):
             data = data.reset_index()
-        data.columns = np.array(data.columns).astype(np.str)  # ty: ignore[unresolved-attribute]  # xfail-audit item 3
+        data.columns = np.array(data.columns).astype(np.str)  # ty: ignore[missing-attribute]  # xfail-audit item 3
         data.to_feather(path)
     finally:
         data.index.name = iname
-        data.columns.name = cname  # ty: ignore[unresolved-attribute]  # xfail-audit item 3
+        data.columns.name = cname  # ty: ignore[missing-attribute]  # xfail-audit item 3
 
 
 def read_sqlite(

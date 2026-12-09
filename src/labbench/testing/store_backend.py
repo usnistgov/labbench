@@ -229,11 +229,11 @@ class Oscilloscope(StoreTestDevice):
         help='channel center frequency',
     )
     def center_frequency(self, *, channel):
-        return self.query(f'CH{channel}:SENS:FREQ?')  # ty: ignore[unresolved-attribute]  # xfail-audit observation: Oscilloscope.center_frequency calls undefined query/write
+        return self.query(f'CH{channel}:SENS:FREQ?')  # ty: ignore[missing-attribute]  # xfail-audit observation: Oscilloscope.center_frequency calls undefined query/write
 
     @center_frequency.setter
     def _(self, set_value, /, *, channel):
-        self.write(f'CH{channel}:SENS:FREQ {set_value}')  # ty: ignore[unresolved-attribute]  # xfail-audit observation: Oscilloscope.center_frequency calls undefined query/write
+        self.write(f'CH{channel}:SENS:FREQ {set_value}')  # ty: ignore[missing-attribute]  # xfail-audit observation: Oscilloscope.center_frequency calls undefined query/write
 
     resolution_bandwidth = attr.method.float(
         key=('CH:SENS:BW', 'channel'),  # ty: ignore[invalid-argument-type]  # deliberate test of a tuple key

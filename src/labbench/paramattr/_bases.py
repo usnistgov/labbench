@@ -1012,7 +1012,7 @@ class Value[V](ParamAttr[V]):
 
 class MethodKwArg[V, T, **P](ParamAttr[V]):
     # a required positional field; ParamAttr.name is None only before __set_name__
-    name: str = field(kw_only=False)  # ty: ignore[invalid-mutable-override]
+    name: str = field(kw_only=False)  # ty: ignore[incompatible-mutable-override]
     default: V | None | UndefinedType = Undefined
 
     ROLE = 'keyword argument'
@@ -1240,6 +1240,7 @@ class _Getter[T, **P](typing.Protocol):
     def __call__(
         _,
         self: Any,
+        /,
         *args: P.args,
         **kwargs: P.kwargs,
     ) -> T: ...
@@ -1601,9 +1602,9 @@ def hold_attr_notifications(owner: HasParamAttrs):
         # msg = dict(new=value, old=old, owner=owner, name=name, type=type, cache=cache)
         owner._attr_store.cache[name] = value
 
-    original, owner.__notify__ = owner.__notify__, skip_notify  # type: ignore
+    original, owner.__notify__ = owner.__notify__, skip_notify
     yield
-    owner.__notify__ = original  # type: ignore
+    owner.__notify__ = original
 
 
 class HasParamAttrsInstInfo:

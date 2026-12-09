@@ -293,7 +293,7 @@ class Host(core.Device):
         try:
             repo = find_repo_in_parents('.')
             self._logger.debug(f'running in git repository at {repo.path}')
-        except repo.NotGitRepository:  # ty: ignore[unresolved-attribute]  # xfail-audit item 8
+        except repo.NotGitRepository:  # ty: ignore[missing-attribute]  # xfail-audit item 8
             repo = None
             self._logger.info('not running in a git repository')
 
@@ -329,7 +329,7 @@ class Host(core.Device):
 
         versions = dict([
             str(d).lower().split(' ')
-            for d in pip.get_installed_distributions()  # ty: ignore[unresolved-attribute]  # xfail-audit observation: Host.metadata calls a pip API removed in pip 10
+            for d in pip.get_installed_distributions()  # ty: ignore[missing-attribute]  # xfail-audit observation: Host.metadata calls a pip API removed in pip 10
         ])
         running = dict(
             sorted([

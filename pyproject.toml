@@ -63,7 +63,7 @@ dev = [
     "pytest",
     # for compatibility outside hatch
     "ruff",
-    "ty==0.0.95",
+    "ty==1.0.0",
     # introspection and stub generation
     "ast_decompiler",
     "astor>=0.8.1",
@@ -125,7 +125,7 @@ python-version = "3.12"
 include = ["src"]
 
 [tool.ty.rules]
-call-top-callable = "ignore"
+call-to-function-with-unknown-signature = "ignore"
 
 [tool.ruff]
 target-version = "py312"

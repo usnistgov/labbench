@@ -536,7 +536,7 @@ class DotNetDevice(Device):
 
         try:
             # static linters really don't like this, since it's created dynamically
-            import clr  # ty: ignore[unresolved-import]  # Windows/.NET-only backend
+            import clr  # ty: ignore[import-not-found]  # Windows/.NET-only backend
         except ImportError:
             raise ImportError('pythonnet module is required to use dotnet drivers')
 
@@ -545,8 +545,8 @@ class DotNetDevice(Device):
         clr.AddReference('System.Reflection')
 
         # more frustration for static linters
-        import System  # ty: ignore[unresolved-import]  # Windows/.NET-only backend
-        from System.Reflection import Assembly  # ty: ignore[unresolved-import]  # Windows/.NET-only backend
+        import System  # ty: ignore[import-not-found]  # Windows/.NET-only backend
+        from System.Reflection import Assembly  # ty: ignore[import-not-found]  # Windows/.NET-only backend
 
         try:
             spec = importlib.util.find_spec(library.__package__)
@@ -1257,7 +1257,7 @@ class VISADevice(Device):
             msg = msg + ';*OPC'
 
         # substitute message based on remap() in self._keying
-        kws = {k: self._keying.to_message(v) for k, v in kws.items()}  # ty: ignore[unresolved-attribute]  # xfail-audit item 6
+        kws = {k: self._keying.to_message(v) for k, v in kws.items()}  # ty: ignore[missing-attribute]  # xfail-audit item 6
         msg = msg.format(**kws)
 
         # outbound message as truncated event log entry
@@ -1285,7 +1285,7 @@ class VISADevice(Device):
         """
 
         # substitute message based on remap() in self._keying
-        kws = {k: self._keying.to_message(v) for k, v in kws.items()}  # ty: ignore[unresolved-attribute]  # xfail-audit item 6
+        kws = {k: self._keying.to_message(v) for k, v in kws.items()}  # ty: ignore[missing-attribute]  # xfail-audit item 6
         msg = msg.format(**kws)
 
         # outbound message as truncated event log entry
@@ -1320,7 +1320,7 @@ class VISADevice(Device):
         self._logger.debug(f'    → {msg_out}')
 
         if remap:
-            return self._keying.from_message(ret)  # ty: ignore[unresolved-attribute]  # xfail-audit item 6
+            return self._keying.from_message(ret)  # ty: ignore[missing-attribute]  # xfail-audit item 6
         else:
             return ret
 
@@ -1726,8 +1726,8 @@ class Win32ComDevice(Device):
 
     def open(self):
         """Connect to the win32 com object"""
-        import win32com  # ty: ignore[unresolved-import]  # Windows-only backend
-        import win32com.client  # ty: ignore[unresolved-import]  # Windows-only backend
+        import win32com  # ty: ignore[import-not-found]  # Windows-only backend
+        import win32com.client  # ty: ignore[import-not-found]  # Windows-only backend
 
         def should_sandbox(obj):
             try:
@@ -1740,13 +1740,13 @@ class Win32ComDevice(Device):
                 return False
 
         def factory():
-            from pythoncom import CoInitialize  # ty: ignore[unresolved-import]  # Windows-only backend
+            from pythoncom import CoInitialize  # ty: ignore[import-not-found]  # Windows-only backend
 
             CoInitialize()
             return win32com.client.Dispatch(self.com_object)
 
         # Oddness for win32 threadsafety
-        sys.coinit_flags = 0  # ty: ignore[unresolved-attribute]  # set by pythoncom on Windows
+        sys.coinit_flags = 0  # ty: ignore[missing-attribute]  # set by pythoncom on Windows
 
         if self.com_object == '':
             raise Exception('value traits.com_object needs to be set')

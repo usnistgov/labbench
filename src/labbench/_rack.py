@@ -566,7 +566,7 @@ class BoundSequence(util.Ownable):
                 )
                 ret.update(util.concurrently(**step_kws) or {})
         except self.exception_allowlist as e:
-            core.logger.warning(f'{e!s}')  # ty: ignore[unresolved-attribute]  # xfail-audit item 2
+            core.logger.warning(f'{e!s}')  # ty: ignore[missing-attribute]  # xfail-audit item 2
             ret['exception'] = e.__class__.__name__
             if self.cleanup_func is not None:
                 self.cleanup_func()
@@ -584,7 +584,7 @@ class BoundSequence(util.Ownable):
         util.logger.debug(f'writing csv template to {path!r}')
         params = inspect.signature(cls.__call__).parameters
         df = pd.DataFrame(columns=list(params)[1:])
-        df.index.name = cls.INDEX_COLUMN_NAME  # ty: ignore[unresolved-attribute]  # xfail-audit item 1
+        df.index.name = cls.INDEX_COLUMN_NAME  # ty: ignore[missing-attribute]  # xfail-audit item 1
         df.to_csv(path)
 
     def iterate_from_csv(self, path):
@@ -833,7 +833,7 @@ def owner_getattr_chains(owner):
 class WrappedOpen:
     def __init__(self, obj: Owner):
         open_func = object.__getattribute__(obj, 'open')
-        self.__call__ = wraps(open_func)(self)  # ty: ignore[invalid-assignment]  # instance __call__ replaced by a functools wrapper of the owner's open/close
+        self.__call__ = wraps(open_func)(self)
         self.obj = obj
         self.unwrapped = open_func
 
@@ -846,7 +846,7 @@ class WrappedOpen:
 class WrappedClose:
     def __init__(self, obj: Owner):
         close_func = object.__getattribute__(obj, 'close')
-        self.__call__ = wraps(close_func)(self)  # ty: ignore[invalid-assignment]  # instance __call__ replaced by a functools wrapper of the owner's open/close
+        self.__call__ = wraps(close_func)(self)
         self.obj = obj
         self.unwrapped = close_func
 

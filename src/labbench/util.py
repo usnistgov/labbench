@@ -186,10 +186,14 @@ _LogLevelType = Union[
 
 
 class _Formatter(logging.Formatter):
-    def format(self, record: logging.LogRecord):
-        if record.args is not None and len(record.args) > 0:
-            record.args = tuple()
-        return super().format(record)
+    def format(self, record: logging.LogRecord) -> str:
+        # handlers downstream of this one read record.args for the structured
+        # fields of the log entry
+        args, record.args = record.args, ()
+        try:
+            return super().format(record)
+        finally:
+            record.args = args
 
 
 def show_messages(

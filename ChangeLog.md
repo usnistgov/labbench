@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - Publishing maintenance
 
+## [0.46.2]
+### Changed
+- Type hint improvements
+- Fixed a build system improvement that broke the 0.46.1 release
+
 ## [0.46.1]
 ### Changed
 - Corrected an import bug in python 3.15 

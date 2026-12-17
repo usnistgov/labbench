@@ -109,7 +109,9 @@ build-backend = "hatchling.build"
 packages = ["src/labbench"]
 
 [tool.hatch.build.targets.sdist]
-packages = ["src/labbench"]
+# hatch's `packages` option strips the `src/` prefix in the sdist, so the wheel that
+# `python -m build` builds from the sdist contains no `labbench` package
+only-include = ["src/labbench"]
 
 [tool.hatch.version]
 path = "src/labbench/_version.py"

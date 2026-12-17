@@ -84,7 +84,8 @@ twine = ">=6.2.1"
 # version, leaving the archive of past releases in dist/ alone
 build-clean = "python -c \"import shutil; shutil.rmtree('dist/latest', ignore_errors=True)\""
 build = { cmd = "python -m build --outdir dist/latest", depends-on = ["build-clean"] }
-build-check = { cmd = "twine check dist/latest/*", depends-on = ["build"] }
+# twine validates metadata only, so the wheel is also checked for the package itself
+build-check = { cmd = "twine check dist/latest/* && python -c \"import glob, zipfile; names = zipfile.ZipFile(glob.glob('dist/latest/*.whl')[0]).namelist(); assert 'labbench/__init__.py' in names, 'the wheel contains no labbench package'\"", depends-on = ["build"] }
 # credentials come from ~/.pypirc or TWINE_USERNAME/TWINE_PASSWORD (__token__ + an API token)
 publish-test = { cmd = "twine upload --repository testpypi dist/latest/*", depends-on = ["build-check"] }
 # afterwards, print the version and sha256 lines to paste into the conda-forge feedstock recipe

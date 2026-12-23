@@ -1155,15 +1155,12 @@ def enter_or_call(
             params[name] = kws.pop(name)
 
     if params['name'] is None:
-        # come up with a gobbledigook name that is at least unique
         frame = inspect.currentframe()
         frame = frame.f_back if frame is not None else None
         frame = frame.f_back if frame is not None else None
         if frame is None:
             raise RuntimeError('unable to inspect the calling frame to name the call')
-        params['name'] = (
-            f'<{frame.f_code.co_filename}:{frame.f_code.co_firstlineno} call 0x{hashlib.md5().hexdigest()}>'
-        )
+        params['name'] = f'<{frame.f_code.co_filename}:{frame.f_code.co_firstlineno}>'
 
     # Combine the position and keyword arguments, and assign labels
     allobjs = list(objs) + list(kws.values())
